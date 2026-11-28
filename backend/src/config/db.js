@@ -11,6 +11,7 @@ async function connectDB(){
 
     }catch(error){
         console.log("database connection error", error);
+         throw error;
     }
 }
 

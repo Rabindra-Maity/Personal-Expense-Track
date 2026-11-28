@@ -52,7 +52,7 @@ async function createTransaction(req,res){
 async function getAllTransaction(req,res){
 
     try{
-        const{ type , category, month , year} = req.body;
+        const{ type , category, month , year} = req.query;
 
         const filter = {
             user: req.user.id
@@ -190,7 +190,10 @@ async function updateTransaction(req , res){
 
 
     }catch(error){
-
+           return res.status(500).json({
+        success: false,
+        message: error.message
+    });
     }
 }
 
