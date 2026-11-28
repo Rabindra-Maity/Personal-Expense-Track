@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+
+    <h2>ExpenseFlow API Connection</h2>
+
+    <button id="testBtn">Connect Backend</button>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("testBtn").addEventListener("click", async () => {
+
+            try {
+                const response = await fetch("http://localhost:3000/api/test");
+
+                const data = await response.json();
+
+                document.getElementById("result").textContent = data.message;
+
+            } catch (error) {
+                document.getElementById("result").textContent = "Connection failed!";
+                console.log(error);
+            }
+
+        });
+    </script>
+
+</body>
+</html>

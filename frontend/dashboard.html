@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ExpenseFlow</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="dashboard.html" class="logo">
+            <span class="logo-icon">₹</span>
+            ExpenseFlow
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#transactions" class="sidebar-link">
+                <span>↔</span> Transactions
+            </a>
+
+            <a href="#addTransaction" class="sidebar-link">
+                <span>＋</span> Add Transaction
+            </a>
+
+            <p class="nav-label">ACCOUNT</p>
+
+            <button id="logoutBtn" class="sidebar-link logout-btn">
+                <span>↪</span> Logout
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>ExpenseFlow</p>
+            <small>Manage your money smartly.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+
+                <div>
+                    <h4 id="userName">User</h4>
+                    <p>Personal Account</p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card balance-card">
+                <p>Total Balance</p>
+                <h2 id="totalBalance">₹0.00</h2>
+                <span>Income - Expenses</span>
+            </div>
+
+            <div class="summary-card income-card">
+                <p>Total Income</p>
+                <h2 id="totalIncome">₹0.00</h2>
+                <span>Money received</span>
+            </div>
+
+            <div class="summary-card expense-card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpense">₹0.00</h2>
+                <span>Money spent</span>
+            </div>
+
+        </section>
+
+
+        <!-- Recent Transactions -->
+        <section class="content-card" id="transactions">
+
+            <div class="section-header">
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p>Your latest income and expenses.</p>
+                </div>
+
+                <a href="#transactions" class="view-all">
+                    View All
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+
+                        <tr>
+                            <td colspan="5">
+                                No transactions found.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Transaction -->
+        <section class="content-card add-transaction-section" id="addTransaction">
+
+            <div class="section-header">
+                <div>
+                    <h2>Add New Transaction</h2>
+                    <p>Record your income or expenses.</p>
+                </div>
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="title">Transaction Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="e.g. College Lunch"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            name="amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" name="type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="e.g. Food, Salary"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input
+                            type="date"
+                            id="date"
+                            name="date"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note">Note</label>
+                        <input
+                            type="text"
+                            id="note"
+                            name="note"
+                            placeholder="Optional note"
+                        >
+                    </div>
+
+                </div>
+
+                <p id="transactionMessage" class="form-message"></p>
+
+                <button type="submit" class="btn btn-primary">
+                    + Add Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/dashboard.js"></script>
+
+</body>
+</html>
