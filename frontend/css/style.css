@@ -67,7 +67,7 @@ button {
     border: 1px solid var(--border);
     border-color: rgb(176, 184, 189);
     border-radius: 20px;
-    position: sticky;
+    margin-top: 10px;
     top: 20px;
     z-index: 100;
     backdrop-filter: blur(12px);
