@@ -1,5 +1,11 @@
 
-const API_BASE_URL = "http://localhost:3000/api";
+
+const API_BASE_URL =
+    window.location.hostname === "localhost" &&
+    window.location.port === "5500"
+        ? "http://localhost:3000/api"
+        : "/api";
+
 
 // Common API request function
 async function apiRequest(endpoint, options = {}) {

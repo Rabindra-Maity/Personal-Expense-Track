@@ -2,6 +2,13 @@ const userModel = require('../models/user.model');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs')
 
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+};
+
 async function registerUser(req , res){
 
     const {username , email , password} = req.body;
@@ -25,12 +32,18 @@ async function registerUser(req , res){
         password : hash
     })
 
-    const token = jwt.sign({
-        id : user._id,
-        role : user.role,
-    }, process.env.JWT_SECRET)
+   const token = jwt.sign(
+    {
+        id: user._id,
+        role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+        expiresIn: "7d"
+    }
+);
 
-    res.cookie("token", token);
+    res.cookie("token", token,cookieOptions);
 
     res.status(201).json({
         message : "User registered successfully",
@@ -68,12 +81,19 @@ async function login(req ,res){
         })
     }
 
-    const token = jwt.sign({
-        id : user._id
-    },process.env.JWT_SECRET)
+    const token = jwt.sign(
+    {
+        id: user._id,
+        role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+        expiresIn: "7d"
+    }
+);
 
 
-    res.cookie("token", token)
+    res.cookie("token", token ,cookieOptions)
 
     res.status(200).json({
         message : "logged in successfully",
@@ -86,7 +106,11 @@ async function login(req ,res){
 }
 
 async function logout(req, res){
-    res.clearCookie("token")
+    res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax"
+});
     res.status(200).json({message : "user logged out successfully"})
 }
 

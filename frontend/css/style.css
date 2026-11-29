@@ -193,7 +193,7 @@ button {
     background: rgba(16, 185, 129, 0.1);
     padding: 8px 14px;
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.5px;
     margin-bottom: 25px;
@@ -265,12 +265,13 @@ button {
 
 .muted {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .card-header h2 {
     color: var(--white);
-    font-size: 30px;
+    font-size: 35px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     margin-top: 5px;
 }
 
@@ -300,24 +301,26 @@ button {
 }
 
 .expense-box {
-    background: rgba(239, 68, 68, 0.08);
+    background: rgba(243, 120, 120, 0.08);
 }
 
 .income-box span,
 .expense-box span {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
 }
 
 .income-box h3 {
     color: var(--success);
-    font-size: 19px;
+    font-size: 22px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     margin-top: 7px;
 }
 
 .expense-box h3 {
     color: var(--danger);
-    font-size: 19px;
+    font-size: 22px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     margin-top: 7px;
 }
 
@@ -387,7 +390,7 @@ button {
 }
 
 .transaction-icon {
-    width: 40px;
+    width: 1px;
     height: 40px;
     display: grid;
     place-items: center;
@@ -395,11 +398,11 @@ button {
 }
 
 .food {
-    background: rgba(245, 158, 11, 0.15);
+    background: var(--card-bg);
 }
 
 .salary {
-    background: rgba(16, 185, 129, 0.15);
+    background:var(--card-bg);
 }
 
 .transaction-details {
@@ -457,7 +460,7 @@ button {
 
 .section-heading p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .feature-grid {
@@ -491,14 +494,15 @@ button {
 }
 
 .feature-card h3 {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     color: var(--white);
-    font-size: 16px;
+    font-size: 19px;
     margin-bottom: 12px;
 }
 
 .feature-card p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 
